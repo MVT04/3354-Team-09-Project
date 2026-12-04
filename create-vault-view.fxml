@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.passmanager.CreateVaultController">
+   <top>
+      <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="64.0" prefWidth="338.0" text="Create Your Vault" BorderPane.alignment="CENTER">
+         <font>
+            <Font size="38.0" />
+         </font>
+      </Label>
+   </top>
+   <bottom>
+      <VBox alignment="CENTER" prefHeight="248.0" prefWidth="600.0" spacing="10.0" BorderPane.alignment="CENTER">
+         <children>
+            <CheckBox fx:id="ackBox" mnemonicParsing="false" prefHeight="67.0" prefWidth="600.0" text="I understand this password is FINAL. I understand my master password CANNOT be recovered or reset. I understand too many incorrect login attempts will permamnetly delete my vault." wrapText="true" />
+            <Button fx:id="createButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onCreateClick" text="Create Vault" />
+            <Label fx:id="ackLabel" text="** Must acknowledge Master Password security to create vault" textAlignment="CENTER" textFill="#e60d0d" wrapText="true" />
+         </children>
+      </VBox>
+   </bottom>
+   <center>
+      <TextField fx:id="masterPassField" promptText="Enter Your Master Password..." BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets left="150.0" right="150.0" />
+         </BorderPane.margin>
+      </TextField>
+   </center>
+</BorderPane>
