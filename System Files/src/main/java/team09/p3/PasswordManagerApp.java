@@ -1,4 +1,4 @@
-package com.example.passmanager;
+package team09.p3;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

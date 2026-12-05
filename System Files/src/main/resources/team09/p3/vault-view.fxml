@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="444.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.passmanager.VaultController">
+<BorderPane prefHeight="444.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="team09.p3.VaultController">
    <top>
       <VBox alignment="TOP_CENTER" prefHeight="132.0" prefWidth="600.0" BorderPane.alignment="CENTER">
          <children>
