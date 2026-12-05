@@ -1,0 +1,46 @@
+@startuml
+
+actor ":AccountHolder" as AH
+participant ":BackupController" as BC <<control>>
+participant ":BackupFile" as BF
+participant ":Vault" as V
+
+AH -> BC : 9 asks to restore from a backup
+BC --> AH : 10 asks which backup file to use
+AH -> BC : 11 selects a backup file
+
+BC --> AH : 12 asks for the backup's master password
+AH -> BC : 13 enters the master password
+
+BC -> BF : 14 asks the backup file to open with the password
+
+alt backup file opens successfully
+  BF --> BC : 15 reports it opened and provides credentials
+
+  BC --> AH : 16 warns that the vault contents will be replaced and asks to confirm
+
+  alt account holder confirms
+    AH -> BC : 17 confirms
+
+    BC -> V : 18 asks the vault to replace its contents with the backup credentials
+
+    alt restored successfully
+      V --> BC : 19 reports the vault was replaced
+      BC --> AH : 20 confirms the restore and shows the credential list
+
+    else A8: restore fails
+      V --> BC : 19a reports the vault could not be replaced
+      BC --> AH : 20a says the restore failed and the vault is unchanged
+    end
+
+  else A7: account holder declines replacement
+    AH -> BC : 17a declines
+    BC --> AH : 17b confirms the vault is unchanged
+  end
+
+else A6: master password does not open the backup
+  BF --> BC : 15a reports the backup cannot be opened
+  BC --> AH : 15b says the backup could not be opened and asks again
+end
+
+@enduml
