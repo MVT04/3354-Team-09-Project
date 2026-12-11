@@ -25,6 +25,7 @@
                   <Button fx:id="addButton" mnemonicParsing="false" onAction="#onAddClick" text="Add" />
                   <Button fx:id="removeButton" mnemonicParsing="false" onAction="#onRemoveClick" text="Remove" />
                   <Button fx:id="editButton" mnemonicParsing="false" onAction="#onEditClick" text="Edit" />
+                  <Button fx:id="restoreButton" mnemonicParsing="false" onAction="#onRestoreClick" text="Restore Backup" />
                   <TextField fx:id="searchField" promptText="Search Entries.." />
                </children>
             </HBox>
