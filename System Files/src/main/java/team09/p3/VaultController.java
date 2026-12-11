@@ -7,6 +7,10 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
+import java.util.List;
+import javafx.stage.FileChooser;
+import java.io.File;
+import java.io.IOException;
 
 public class VaultController {
 
@@ -16,6 +20,8 @@ public class VaultController {
     private Button removeButton;
     @FXML
     private Button editButton;
+    @FXML
+    private Button restoreButton;
     @FXML
     private ToggleButton showCells;
     @FXML
@@ -143,6 +149,56 @@ public class VaultController {
             }
         });
 
+    }
+
+    public void replaceEntries(List<PasswordEntry> restoredEntries) {
+        entries.setAll(restoredEntries);
+    }
+
+    @FXML
+    private void onRestoreClick() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Select Backup File");
+
+        File selectedFile = fileChooser.showOpenDialog(
+                entryTable.getScene().getWindow()
+        );
+
+        if (selectedFile == null) {
+            return;
+        }
+
+        Alert confirm = new Alert(
+                Alert.AlertType.CONFIRMATION,
+                "Restoring this backup will replace all current vault contents.",
+                ButtonType.OK,
+                ButtonType.CANCEL
+        );
+
+        confirm.setTitle("Restore Backup");
+        confirm.setHeaderText("Replace current vault contents?");
+
+        confirm.showAndWait().ifPresent(button -> {
+            if (button == ButtonType.OK) {
+                try {
+                    BackupController backupController =
+                            new BackupController(this);
+
+                    backupController.restoreBackup(selectedFile.toPath());
+
+                    new Alert(
+                            Alert.AlertType.INFORMATION,
+                            "Backup restored successfully."
+                    ).showAndWait();
+
+                } catch (IOException e) {
+                    new Alert(
+                            Alert.AlertType.ERROR,
+                            "Could not restore backup: " + e.getMessage()
+                    ).showAndWait();
+                }
+            }
+        });
     }
 
 
