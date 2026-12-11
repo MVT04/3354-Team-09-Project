@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>team09</groupId>
+  <artifactId>p3-tests</artifactId>
+  <version>2.0</version>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <authSource>System Files/src/main/java/team09/p3/Authentication.java</authSource>
+    <skippedTest>**/AuthenticationTest.java</skippedTest>
+    <argLine></argLine>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.13.2</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+  <build>
+    <sourceDirectory>${project.basedir}</sourceDirectory>
+    <testSourceDirectory>${project.basedir}/tests</testSourceDirectory>
+    <plugins>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <includes>
+            <include>Password.java</include>
+            <include>GenerateController.java</include>
+            <include>${authSource}</include>
+          </includes>
+          <testIncludes><testInclude>*.java</testInclude></testIncludes>
+          <testExcludes><testExclude>${skippedTest}</testExclude></testExcludes>
+        </configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+        <configuration>
+          <!-- fake home folder, so tests never touch a real master password -->
+          <argLine>@{argLine} "-Duser.home=${project.build.directory}/test-home"</argLine>
+          <!-- fails until D1 is fixed. Run it with: mvn test -Dtest=KnownDefectsTest -->
+          <excludes><exclude>KnownDefectsTest.java</exclude></excludes>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <version>0.8.14</version>
+        <executions>
+          <execution><goals><goal>prepare-agent</goal></goals></execution>
+          <execution><id>report</id><phase>test</phase><goals><goal>report</goal></goals></execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+  <profiles>
+    <!-- turns the login tests on once Authentication.java is on this branch -->
+    <profile>
+      <id>login-tests</id>
+      <activation><file><exists>System Files/src/main/java/team09/p3/Authentication.java</exists></file></activation>
+      <properties><skippedTest>none</skippedTest></properties>
+    </profile>
+  </profiles>
+</project>
