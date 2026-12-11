@@ -1,5 +1,6 @@
+package team09.p3;
+
 import java.security.SecureRandom;
-import java.util.Scanner;
 
 public class Password {
     
@@ -7,19 +8,19 @@ public class Password {
     private static final int MAX_LENGTH = 16;
     private static final char[] allowedCharacters = {'!','@', '#', '$', '%', '^', '&', '*' ,'(', ')',};
 
-    private String plainText;
+    //private String plainText;
     private String currentCandidate;
     private int candidateStrength;
-    private int strength; 
+   // private int strength;
+
 
     public Password()
     {
-        plainText = " ";
-        strength = 0;
+        currentCandidate = " ";
+        candidateStrength = 0;
     }
 
-    public String produceCandidate()
-    {
+    public String produceCandidate() {
         SecureRandom random = new SecureRandom(); 
 
         int length = random.nextInt(MIN_LENGTH, MAX_LENGTH + 1);
@@ -57,23 +58,16 @@ public class Password {
         return currentCandidate;
     }
 
+    public int getStrength()
+    {
+        return candidateStrength;
+    }
     public String getCurrentCandidate()
     {
         return currentCandidate;
     }
-
-    public String confirmStore()
-    {
-        System.out.println("Confirmation: We have stored this as your password");
-        plainText = currentCandidate; 
-        strength = candidateStrength;
-        return plainText;
-    }
-    
     public void evaluatePassword() {
     if (currentCandidate == null || currentCandidate.isBlank()) {
-        System.out.println("Strength Rating 0%");
-        System.out.println("Estimated Entropy: 0.0 bits");
         candidateStrength = 0;
         return;
     }
@@ -99,8 +93,8 @@ public class Password {
     int percentage = (int) Math.min(100, Math.round((entropy / 100.0) * 100));
     candidateStrength = percentage;
 
-    System.out.println("Strength Rating: " + candidateStrength + "%");
-    System.out.printf("Estimated Entropy: %.1f bits%n", entropy);
+//    System.out.println("Strength Rating: " + candidateStrength + "%");
+//    System.out.printf("Estimated Entropy: %.1f bits%n", entropy);
 
     
 }
