@@ -1,12 +1,15 @@
 package team09.p3;
 
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.control.Label;
 import java.util.List;
 import javafx.stage.FileChooser;
 import java.io.File;
@@ -20,6 +23,8 @@ public class VaultController {
     private Button removeButton;
     @FXML
     private Button editButton;
+    @FXML
+    private Button generateButton;
     @FXML
     private Button restoreButton;
     @FXML
@@ -87,31 +92,75 @@ public class VaultController {
 
     //Adding an entry
     @FXML
-    private void onAddClick(){
 
+    private void onAddClick() {
         Dialog<PasswordEntry> dialog = new Dialog<>();
         dialog.setTitle("Add Entry");
 
         TextField siteField = new TextField();
         siteField.setPromptText("Site");
+
         TextField userField = new TextField();
         userField.setPromptText("Username");
+
         TextField passField = new TextField();
         passField.setPromptText("Password");
 
-        dialog.getDialogPane().setContent(new VBox(10, siteField, userField, passField));
+        Button generateButton = new Button("Generate Password");
+        //generateButton.setOnAction(event -> passField.setText(generatePassword()));
+        Label generatedLabel = new Label("Generated password applied.");
+        generatedLabel.setWrapText(true);
+        generatedLabel.setManaged(false);
+
+        generateButton.setOnAction(event -> {
+            GenerateController gc = new GenerateController();
+            gc.asksForPassword();
+            String generated = gc.getText();
+            String getStrength = gc.getStrength();
+            passField.setText(generated);
+            generatedLabel.setText(getStrength);
+            generatedLabel.setVisible(true);
+            generatedLabel.setManaged(true);
+
+            //to resize dialogue box after label beomes visible
+            javafx.application.Platform.runLater(() -> {
+                dialog.getDialogPane().layout();
+                if (dialog.getDialogPane().getScene() != null &&
+                        dialog.getDialogPane().getScene().getWindow() != null) {
+                    dialog.getDialogPane().getScene().getWindow().sizeToScene();
+                }
+            });
+        });
+
+
+        HBox passwordRow = new HBox(8, passField, generateButton);
+        passwordRow.setAlignment(Pos.CENTER_LEFT);
+
+        VBox content = new VBox(10, siteField, userField, passwordRow, generatedLabel);
+        dialog.getDialogPane().setContent(content);
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
         // Turn the OK click into a PasswordEntry (or null if cancelled)
         dialog.setResultConverter(button -> {
             if (button == ButtonType.OK) {
-                return new PasswordEntry(siteField.getText(), userField.getText(), passField.getText());
+                return new PasswordEntry(
+                        siteField.getText(),
+                        userField.getText(),
+                        passField.getText()
+                );
             }
             return null;
         });
 
-        // If the user pressed OK, add the new entry to the list
         dialog.showAndWait().ifPresent(entries::add);
+    }
+
+    private String generatePassword() {
+        // uc01 password generator logic
+        GenerateController gc = new GenerateController();
+        gc.asksForPassword();
+        //System.out.println(gc.getText());
+        return gc.getText();
     }
 //deleting a entry
     @FXML
@@ -200,6 +249,7 @@ public class VaultController {
             }
         });
     }
+
 
 
 }

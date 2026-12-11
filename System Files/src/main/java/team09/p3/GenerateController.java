@@ -1,27 +1,17 @@
+package team09.p3;
+
 import java.util.Scanner;
 
 public class GenerateController
 {
-    private Scanner scan = new Scanner(System.in);
-    private Password pwd;
+    private final Scanner scan = new Scanner(System.in);
+    private final Password pwd;
     private String text; 
 
     public GenerateController()
     {
         pwd = new Password();
-        asksForPassword();
-        while (true)
-        {
-            //keep getting feedback - yes means we can break out
-            boolean positive = getUserFeedback();
-            //user accepts feedback 
-            if (positive)
-                break;
-            else
-                asksForPassword();
-        }
-        //confirm password is ready to be stored (in password)
-        text = pwd.confirmStore();
+
     }
 
     public String getText()
@@ -29,12 +19,16 @@ public class GenerateController
         return text;
     }
 
+    public String getStrength()
+    {
+        return "strength score " + pwd.getStrength() + "%" ;
+    }
     public void asksForPassword()
     {
-        pwd.produceCandidate();
+        text = pwd.produceCandidate();
     }
 
-    public boolean getUserFeedback()
+    public boolean getUserFeedback() //in accordance with FR05 - but not used for P3
     {
         //print out the password + strength
         System.out.println(pwd.getCurrentCandidate());

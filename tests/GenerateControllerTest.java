@@ -1,4 +1,4 @@
-import static org.junit.Assert.*;
+//import static org.junit.Assert.*;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -6,7 +6,7 @@ import java.io.InputStream;
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
-import org.junit.*;
+//import org.junit.*;
 
 /** UC-01 steps 4-6 and alternate flow A2, run by typing scripted answers. */
 public class GenerateControllerTest {
