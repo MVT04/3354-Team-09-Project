@@ -1,6 +1,6 @@
-import static org.junit.Assert.*;
+//import static org.junit.Assert.*;
 
-import org.junit.Test;
+//import org.junit.Test;
 
 /** UC-01 step 4: the generated password fits the restrictions (fixed values, see P3 section 3.3). */
 public class PasswordTest {

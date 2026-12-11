@@ -1,11 +1,11 @@
-import static org.junit.Assert.*;
+//import static org.junit.Assert.*;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.util.NoSuchElementException;
-import org.junit.*;
+//import org.junit.*;
 
 /** Tests that fail today because of a defect listed in P3 section 4.7. */
 public class KnownDefectsTest {

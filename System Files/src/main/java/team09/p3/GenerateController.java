@@ -28,7 +28,7 @@ public class GenerateController
         text = pwd.produceCandidate();
     }
 
-    public boolean getUserFeedback()
+    public boolean getUserFeedback() //in accordance with FR05 - but not used for P3
     {
         //print out the password + strength
         System.out.println(pwd.getCurrentCandidate());

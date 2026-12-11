@@ -93,8 +93,7 @@ public class Password {
     int percentage = (int) Math.min(100, Math.round((entropy / 100.0) * 100));
     candidateStrength = percentage;
 
-//    System.out.println("Strength Rating: " + candidateStrength + "%");
-//    System.out.printf("Estimated Entropy: %.1f bits%n", entropy);
+
 
     
 }
