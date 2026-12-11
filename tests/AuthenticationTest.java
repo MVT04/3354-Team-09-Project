@@ -1,8 +1,8 @@
-//import static org.junit.Assert.*;
+import static org.junit.Assert.*;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-//import org.junit.*;
+import org.junit.*;
 import team09.p3.Authentication;
 
 /** FR-01 (unlock with valid login information), QR-01 and QR-02. */

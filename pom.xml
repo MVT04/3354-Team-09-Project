@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
+  <!-- Runs the P3 tests (Section 4). From this folder: mvn test
+       The app itself is built from System Files/pom.xml -->
   <groupId>team09</groupId>
   <artifactId>p3-tests</artifactId>
   <version>2.0</version>
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <authSource>System Files/src/main/java/team09/p3/Authentication.java</authSource>
-    <skippedTest>**/AuthenticationTest.java</skippedTest>
     <argLine></argLine>
   </properties>
   <dependencies>
@@ -20,20 +20,21 @@
     </dependency>
   </dependencies>
   <build>
-    <sourceDirectory>${project.basedir}</sourceDirectory>
+    <sourceDirectory>${project.basedir}/System Files/src/main/java</sourceDirectory>
     <testSourceDirectory>${project.basedir}/tests</testSourceDirectory>
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.13.0</version>
         <configuration>
+          <!-- only the classes the tests use; the JavaFX screens are built by System Files/pom.xml -->
           <includes>
-            <include>Password.java</include>
-            <include>GenerateController.java</include>
-            <include>${authSource}</include>
+            <include>team09/p3/Password.java</include>
+            <include>team09/p3/GenerateController.java</include>
+            <include>team09/p3/Authentication.java</include>
+            <include>team09/p3/PasswordEntry.java</include>
+            <include>team09/p3/BackupFile.java</include>
           </includes>
-          <testIncludes><testInclude>*.java</testInclude></testIncludes>
-          <testExcludes><testExclude>${skippedTest}</testExclude></testExcludes>
         </configuration>
       </plugin>
       <plugin>
@@ -42,8 +43,6 @@
         <configuration>
           <!-- fake home folder, so tests never touch a real master password -->
           <argLine>@{argLine} "-Duser.home=${project.build.directory}/test-home"</argLine>
-          <!-- fails until D1 is fixed. Run it with: mvn test -Dtest=KnownDefectsTest -->
-          <excludes><exclude>KnownDefectsTest.java</exclude></excludes>
         </configuration>
       </plugin>
       <plugin>
@@ -57,12 +56,4 @@
       </plugin>
     </plugins>
   </build>
-  <profiles>
-    <!-- turns the login tests on once Authentication.java is on this branch -->
-    <profile>
-      <id>login-tests</id>
-      <activation><file><exists>System Files/src/main/java/team09/p3/Authentication.java</exists></file></activation>
-      <properties><skippedTest>none</skippedTest></properties>
-    </profile>
-  </profiles>
 </project>
