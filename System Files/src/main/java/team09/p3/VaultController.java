@@ -10,8 +10,11 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Label;
+
+import java.util.ArrayList;
 import java.util.List;
 import javafx.stage.FileChooser;
+import java.nio.file.Path;
 import java.io.File;
 import java.io.IOException;
 
@@ -250,6 +253,8 @@ public class VaultController {
         });
     }
 
-
-
+    public List<PasswordEntry> getEntries(){
+        List<PasswordEntry> entriesList = (List<PasswordEntry>) entries;
+        return entriesList;
+    }
 }
