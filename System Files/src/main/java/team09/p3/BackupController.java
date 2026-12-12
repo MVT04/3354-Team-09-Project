@@ -18,6 +18,10 @@ public class BackupController {
         this.backupFile = new BackupFile();
     }
 
+    public void saveBackup() throws NoSuchPaddingException, IOException, NoSuchAlgorithmException, InvalidKeyException {
+        backupFile.saveBackup(vaultController.getEntries());
+    }
+
     public void restoreBackup(Path backupPath) throws IOException, InvalidAlgorithmParameterException, NoSuchPaddingException, NoSuchAlgorithmException, InvalidKeyException {
         List<PasswordEntry> restoredEntries = backupFile.   readBackup(backupPath);
 
