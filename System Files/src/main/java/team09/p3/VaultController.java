@@ -11,9 +11,14 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Label;
 
+import java.security.InvalidAlgorithmParameterException;
+import java.security.InvalidKeyException;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
 import javafx.stage.FileChooser;
+
+import javax.crypto.NoSuchPaddingException;
 import java.nio.file.Path;
 import java.io.File;
 import java.io.IOException;
@@ -248,6 +253,8 @@ public class VaultController {
                             Alert.AlertType.ERROR,
                             "Could not restore backup: " + e.getMessage()
                     ).showAndWait();
+                } catch (InvalidAlgorithmParameterException | InvalidKeyException | NoSuchPaddingException | NoSuchAlgorithmException e) {
+                    throw new RuntimeException(e);
                 }
             }
         });
